@@ -128,7 +128,23 @@ Todos os itens abaixo aconteceram nesta execução. O registro completo, com o c
 
 ## Verificações executadas
 
-A seção abaixo registra o resultado de cada verificação no clone publicado.
+Todas as verificações foram rodadas num clone novo, feito a partir da URL pública depois do push. O conteúdo de `docs/` é o mesmo nas duas publicações (`39189f9` e o commit que acrescentou esta seção). Os resultados abaixo foram repetidos no commit final.
+
+| Verificação | Resultado |
+|---|---|
+| Clone completo | `--is-shallow-repository` = `false`, com os 163 commits da base mais os 2 commits desta entrega. |
+| `git merge-base --is-ancestor 683762f main` | Saída 0. O HEAD do upstream continuava em `683762f` antes da publicação. |
+| `git diff --stat 683762f main -- . ':!docs/adrs' ':!docs/HLD.md' ':!docs/c4' ':!README.md'` | Vazio. `git status --porcelain` também ficou vazio. |
+| ADRs | São 15, no padrão `ADR-NNN-...`, numeradas de 001 a 015 sem buracos e com as datas em ordem (de 2019-04-02 a 2023-09-12). Os status são literais do curso, a data está no formato AAAA-MM-DD, e as seções de contexto, opções, decisão, consequências positivas e negativas e evidências estão em todas. |
+| Hashes | Todos os hashes citados em ADRs, índice, HLD e artefatos passam em `git cat-file -e` e em `merge-base --is-ancestor`. |
+| Caminhos | Todos os caminhos citados entre crases existem no HEAD ou em `git log main -- <caminho>`. |
+| Datas | Cada data coincide com um commit ou rastro citado na própria ADR. A conferência foi manual, ADR a ADR. |
+| Índice e Mermaid | Cada linha do índice confere com número, título, status, data e link. As 13 setas do Mermaid são exatamente os 13 pares dos metadados, e supersedes e amends aparecem nos dois lados. |
+| Descartes | São 13 candidatos com evidência e justificativa pelos 3 Es. Nenhum deles virou ADR. |
+| PlantUML 1.2026.10 (jar oficial), `java -jar plantuml.jar -checkonly "docs/c4/*.puml"` | Saída 0, tanto com o glob quanto com os três arquivos explícitos. Um `.puml` quebrado de controle saiu com 200. |
+| C4 | Os três arquivos usam `!include <C4/...>`. As 25 relações do C2 têm tecnologia ou protocolo, e os 7 serviços do compose aparecem como containers. |
+| Fork | Público, com `parent = devfullcycle/mba-ia-desafio-arqueologia-de-decisoes` e branch padrão `main`. O SHA remoto é igual ao testado. |
+| Renderização do Mermaid no GitHub | **Não confirmada visualmente.** O navegador embutido do ambiente de trabalho também não renderizou o Mermaid do próprio README do projeto mermaid-js ("Unable to render rich display"). A limitação é do ambiente e não pôde ser isolada. O diagrama usa só `flowchart LR`, nós com rótulo entre aspas e setas com rótulo, e foi conferido contra os metadados pelo script. |
 
 ## Limitações conhecidas
 
