@@ -132,7 +132,7 @@ Todas as verificações foram rodadas num clone novo, feito a partir da URL púb
 
 | Verificação | Resultado |
 |---|---|
-| Clone completo | `--is-shallow-repository` = `false`, com os 163 commits da base mais os 3 commits desta entrega. |
+| Clone completo | `--is-shallow-repository` = `false`, com os 163 commits da base mais os 4 commits desta entrega. |
 | `git merge-base --is-ancestor 683762f main` | Saída 0. O HEAD do upstream continuava em `683762f` antes da publicação. |
 | `git diff --stat 683762f main -- . ':!docs/adrs' ':!docs/HLD.md' ':!docs/c4' ':!README.md'` | Vazio. `git status --porcelain` também ficou vazio. |
 | ADRs | São 15, no padrão `ADR-NNN-...`, numeradas de 001 a 015 sem buracos e com as datas em ordem (de 2019-04-02 a 2023-09-12). Os status são literais do curso, a data está no formato AAAA-MM-DD, e as seções de contexto, opções, decisão, consequências positivas e negativas e evidências estão em todas. |
@@ -144,7 +144,7 @@ Todas as verificações foram rodadas num clone novo, feito a partir da URL púb
 | PlantUML 1.2026.10 (jar oficial), `java -jar plantuml.jar -checkonly "docs/c4/*.puml"` | Saída 0, tanto com o glob quanto com os três arquivos explícitos. Um `.puml` quebrado de controle saiu com 200. |
 | C4 | Os três arquivos usam `!include <C4/...>`. As 17 relações do C2 têm tecnologia ou protocolo (contadas com `grep -c ^Rel(`; a primeira versão desta tabela dizia 25, um número que escrevi sem conferir), e os 7 serviços do compose aparecem como containers. |
 | Fork | Público, com `parent = devfullcycle/mba-ia-desafio-arqueologia-de-decisoes` e branch padrão `main`. O SHA remoto é igual ao testado. |
-| Renderização do Mermaid no GitHub | **Não confirmada visualmente.** O navegador embutido do ambiente de trabalho também não renderizou o Mermaid do próprio README do projeto mermaid-js ("Unable to render rich display"). A limitação é do ambiente e não pôde ser isolada. O diagrama usa só `flowchart LR`, nós com rótulo entre aspas e setas com rótulo, e foi conferido contra os metadados pelo script. |
+| Renderização do Mermaid no GitHub | **Confirmada por mim, autor da entrega, no GitHub, em 2026-11-29.** O agente de IA não conseguiu confirmar sozinho: O navegador embutido do ambiente de trabalho também não renderizou o Mermaid do próprio README do projeto mermaid-js ("Unable to render rich display"). A limitação é do ambiente e não pôde ser isolada. O diagrama usa só `flowchart LR`, nós com rótulo entre aspas e setas com rótulo, e foi conferido contra os metadados pelo script. |
 
 ## Limitações conhecidas
 
