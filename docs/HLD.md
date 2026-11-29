@@ -33,7 +33,7 @@ Sistemas externos ([C1](c4/horalis-c1.puml)):
 
 - **App do paciente**: cliente da API. O funcionamento interno está fora do escopo.
 - **WhatsApp Cloud API (Meta)** e **Twilio (SMS)**: canais de lembrete ([ADR-015](adrs/ADR-015-whatsapp-como-canal-principal-com-fallback-sms.md), [ADR-007](adrs/ADR-007-sms-via-twilio-para-lembretes.md)).
-- **Sentry**: exceções, via `sentry/sentry-laravel` ^4.1.
+- **Sentry**: exceções, via o pacote Composer sentry/sentry-laravel ^4.1.
 
 Não há servidor de e-mail na arquitetura atual. O canal de e-mail dos lembretes foi removido (`5b4aca3`), o mailhog saiu do compose (`9ca4b39`) e o `.env.example` usa `MAIL_MAILER=log`.
 
@@ -45,7 +45,7 @@ Os componentes do container da aplicação estão no [C3](c4/horalis-c3.puml).
 |---|---|---|
 | Controllers do painel | `app/Http/Controllers/{Agenda,Agendamento,Paciente,Profissional,ListaEspera,Anexo}Controller.php`, `app/Http/Controllers/Auth/LoginController.php`, `resources/views/` | Telas Blade de agenda do dia, novo agendamento e mudança de status, pacientes (cadastro, ficha, busca por nome e por CPF), profissionais, lista de espera e anexos. |
 | Controllers da API v1 | `app/Http/Controllers/Api/V1/`, `app/Http/Resources/AgendamentoResource.php` | Token, horários livres, agendamentos (listar, criar ou reagendar, cancelar) ([ADR-008](adrs/ADR-008-api-rest-versionada-na-url.md)). |
-| Autenticação | `config/auth.php` (guard `web` por sessão), `laravel/sanctum` | Equipe por e-mail e senha com sessão. Paciente por token opaco por dispositivo ([ADR-009](adrs/ADR-009-autenticacao-da-api-com-sanctum.md)). |
+| Autenticação | `config/auth.php` (guard `web` por sessão), pacote laravel/sanctum | Equipe por e-mail e senha com sessão. Paciente por token opaco por dispositivo ([ADR-009](adrs/ADR-009-autenticacao-da-api-com-sanctum.md)). |
 | Tenancy | `app/Http/Middleware/IdentificarTenant.php`, `app/Tenancy/{TenantContext,BelongsToTenant,TenantScope}.php` | Define a clínica pelo `tenant_id` do usuário autenticado (membro da equipe ou paciente dono do token), aplica o escopo global e preenche `tenant_id` na criação ([ADR-014](adrs/ADR-014-schema-unico-com-tenant-id.md)). |
 | Disponibilidade | `app/Agenda/Disponibilidade.php` | Horários livres por faixa semanal, conflitos, bloqueios e feriados (`config/feriados.php`). É usado pelo painel e pela API (`e3b2252`, `8cd4f7d`). |
 | Anexos | `app/Anexos/ArmazenamentoAnexos.php` | Upload para o disco `s3` e URL temporária de 10 minutos ([ADR-011](adrs/ADR-011-anexos-no-s3-com-url-temporaria.md)). |

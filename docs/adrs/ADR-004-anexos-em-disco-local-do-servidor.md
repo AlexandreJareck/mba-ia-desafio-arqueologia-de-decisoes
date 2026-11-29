@@ -12,12 +12,12 @@ A recepção precisava anexar exames e documentos aos agendamentos. Em 2019, pro
 
 ## Opções consideradas
 
-- Disco local (`storage/app/anexos`) com download pelo Laravel. Foi a opção adotada.
+- Disco local (`storage/app` (subpasta `anexos`, criada em tempo de execução e não versionada)) com download pelo Laravel. Foi a opção adotada.
 - **Needs Input:** nenhuma fonte registra alternativas avaliadas em 2019, como armazenamento de objetos. Falta saber se houve outra opção e por que o disco local foi preferido.
 
 ## Decisão
 
-O commit `33e9bfb` (2019-06-07, "upload de anexos no agendamento") cria o disco `anexos` em `config/filesystems.php`, com driver `local` e raiz `storage/app/anexos`, e cria o `AnexoController`. O `docs/ARQUITETURA.md` ("Anexos") descreve o desenho: arquivos separados por agendamento e download por `GET /anexos/{id}`, que "confere o login antes de entregar o arquivo".
+O commit `33e9bfb` (2019-06-07, "upload de anexos no agendamento") cria o disco `anexos` em `config/filesystems.php`, com driver `local` e raiz `storage/app` (subpasta `anexos`, criada em tempo de execução e não versionada), e cria o `AnexoController`. O `docs/ARQUITETURA.md` ("Anexos") descreve o desenho: arquivos separados por agendamento e download por `GET /anexos/{id}`, que "confere o login antes de entregar o arquivo".
 
 **Needs Input:** o porquê da escolha não aparece em nenhum rastro. O documento de 2019 descreve o mecanismo, mas não o motivo.
 

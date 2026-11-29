@@ -9,7 +9,7 @@
 
 ## Contexto
 
-Em 2021-08-09, Thiago subiu a segunda instância da aplicação atrás do balanceador (`contexto/slack/arquitetura.md`, `[2021-08-10 09:12]`). No dia seguinte, a Clínica Movimento relatou que "o anexo sumiu": o exame dava 404, e o problema aparecia "uma vez sim uma vez não" (`[10:40]` e `[10:42]`). Juliana explicou que o anexo ia para `storage/app/anexos`, no disco local: "upload caiu numa instância e o download na outra" (`[10:45]`). A segunda instância foi retirada até a correção (`[10:50]` e `[10:51]`).
+Em 2021-08-09, Thiago subiu a segunda instância da aplicação atrás do balanceador (`contexto/slack/arquitetura.md`, `[2021-08-10 09:12]`). No dia seguinte, a Clínica Movimento relatou que "o anexo sumiu": o exame dava 404, e o problema aparecia "uma vez sim uma vez não" (`[10:40]` e `[10:42]`). Juliana explicou que o anexo ia para `storage/app` (subpasta `anexos`, criada em tempo de execução e não versionada), no disco local: "upload caiu numa instância e o download na outra" (`[10:45]`). A segunda instância foi retirada até a correção (`[10:50]` e `[10:51]`).
 
 ## Opções consideradas
 
@@ -38,7 +38,7 @@ A implementação foi de 2021-08-10 a 2021-08-19:
 ### Negativas
 
 - Quem tiver a URL pode baixar o arquivo durante a validade, porque a URL não é ligada à sessão. Isso decorre do desenho. As fontes não discutem esse ponto.
-- O ambiente de desenvolvimento precisa de um emulador de S3. Era o MinIO em 2021 e é o `adobe/s3mock` desde `23ac85a` (2025-07-08), que no compose do HEAD é o serviço `s3`.
+- O ambiente de desenvolvimento precisa de um emulador de S3. Era o MinIO em 2021 e é a imagem Docker adobe/s3mock desde `23ac85a` (2025-07-08), que no compose do HEAD é o serviço `s3`.
 
 ## Evidências
 

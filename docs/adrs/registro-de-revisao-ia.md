@@ -44,3 +44,13 @@ O subagente devolveu 10 achados. Cada um foi conferido antes de qualquer correç
 | 8 | Duas citações juntam falas de pessoas diferentes (índice e ADR-008). | `[2023-07-05 10:04]` é da Beatriz e `[10:05]` é do Rafael. `[2021-02-17 10:02]` é da Beatriz e `[10:03]` é do Rafael. | **Procedente.** Cada fala agora é atribuída a quem a disse. |
 | 9 | Faltava avaliar Sentry, eventos e listeners, e o scheduler em contêiner. | Os commits existem, e esses itens não estavam no índice. | **Procedente.** Os três entraram como descartes, com a justificativa pelos 3 Es. |
 | 10 | A ADR-012 é fraca no critério "estrutural". | É uma mudança de uma linha de configuração, mas que move o estado das sessões para fora da instância. | **Mantida.** Ela é necessária para a aplicação rodar com várias instâncias, e as fontes a tratam como uma decisão própria (`[2021-08-10 11:06]`). |
+
+### Revisão 3: agente revisor de ponta a ponta (sessão independente, depois da publicação)
+
+Um agente sem o histórico do trabalho clonou o fork, rodou os próprios scripts e conferiu os 26 critérios. Resultado: 26 PASS, com achados de severidade baixa e média-baixa.
+
+| Achado | Verificação | Resultado |
+|---|---|---|
+| A ADR-004 e a ADR-011 citam `storage/app` + `anexos` como caminho, mas a subpasta nunca foi versionada. | `git log main --oneline -- storage/app/anexos` volta vazio. O meu script de verificação só extraía caminhos com extensão de arquivo, então não pegou o caso. | **Procedente. Era um erro meu, do agente principal.** A citação passou a ser `storage/app`, que tem histórico, com a subpasta descrita como criada em tempo de execução. Também ampliei a varredura para todo termo com barra entre crases e reescrevi nomes de pacote e de imagem Docker sem crases. |
+| A hospedagem numa VPS única em 2019 (ata §2) e o Postgres não têm ADR nem descarte. | A ata registra "Hospedagem: uma VPS contratada pelo Rafael" e "Banco: Postgres". | Registrado como ponto em aberto. Ver o README da entrega. |
+| A ADR-008 junta "API no monólito" e "versão na URL". | São a mesma discussão de `[2021-02-17]`, com o mesmo fechamento às `10:30`. | Mantida como uma decisão só: a localização da API é contexto, e o que se decidiu ali foi o versionamento. |

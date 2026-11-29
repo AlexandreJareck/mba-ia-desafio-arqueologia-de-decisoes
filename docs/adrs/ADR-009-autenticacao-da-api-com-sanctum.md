@@ -12,7 +12,7 @@ O app do paciente precisava autenticar pacientes na nova API `/api/v1`. Até ent
 
 ## Opções consideradas
 
-1. **JWT com `tymon/jwt-auth`**, proposta da Beatriz, que já o usava no emprego anterior (`contexto/slack/arquitetura.md`, `[2021-02-17 10:20]`).
+1. **JWT com o pacote Composer tymon/jwt-auth**, proposta da Beatriz, que já o usava no emprego anterior (`contexto/slack/arquitetura.md`, `[2021-02-17 10:20]`).
 2. **JWT com blacklist no cache, ou token curto com refresh.** Foi a resposta da Beatriz à objeção sobre revogação (`[10:25]`).
 3. **Laravel Sanctum**, com token opaco guardado no banco (`[10:27]`).
 
@@ -27,7 +27,7 @@ A implementação foi `4381c6b` (2021-03-02, instala o Sanctum) e `e75f608` (202
 ### Positivas
 
 - Revogar o acesso é apagar uma linha de `personal_access_tokens`.
-- Não há dependência de terceiros: `laravel/sanctum` está em `composer.json`.
+- Não há dependência de terceiros: o pacote laravel/sanctum está em `composer.json`.
 
 ### Negativas
 

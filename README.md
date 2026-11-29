@@ -132,7 +132,7 @@ Todas as verificações foram rodadas num clone novo, feito a partir da URL púb
 
 | Verificação | Resultado |
 |---|---|
-| Clone completo | `--is-shallow-repository` = `false`, com os 163 commits da base mais os 4 commits desta entrega. |
+| Clone completo | `--is-shallow-repository` = `false`, com os 163 commits da base mais os 5 commits desta entrega. |
 | `git merge-base --is-ancestor 683762f main` | Saída 0. O HEAD do upstream continuava em `683762f` antes da publicação. |
 | `git diff --stat 683762f main -- . ':!docs/adrs' ':!docs/HLD.md' ':!docs/c4' ':!README.md'` | Vazio. `git status --porcelain` também ficou vazio. |
 | ADRs | São 15, no padrão `ADR-NNN-...`, numeradas de 001 a 015 sem buracos e com as datas em ordem (de 2019-04-02 a 2023-09-12). Os status são literais do curso, a data está no formato AAAA-MM-DD, e as seções de contexto, opções, decisão, consequências positivas e negativas e evidências estão em todas. |
