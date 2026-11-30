@@ -6,7 +6,7 @@ A base é `683762ff17c93179b597bb06c703a80d82d82d06`, o último commit do upstre
 
 ## Onde está cada parte e ordem de leitura
 
-1. **[docs/adrs/README.md](docs/adrs/README.md)**: comece por aqui. É o índice com a linha do tempo das 15 ADRs, o grafo Mermaid das relações, o resumo de Needs Input e divergências e os 13 candidatos descartados pela regra dos 3 Es.
+1. **[docs/adrs/README.md](docs/adrs/README.md)**: comece por aqui. É o índice com a linha do tempo das 15 ADRs, o grafo Mermaid das relações, o resumo de Needs Input e divergências e os 14 candidatos descartados pela regra dos 3 Es.
 2. **ADRs, na ordem do índice**: de [ADR-001](docs/adrs/ADR-001-monolito-laravel-com-blade.md) a [ADR-015](docs/adrs/ADR-015-whatsapp-como-canal-principal-com-fallback-sms.md). Quem tiver pouco tempo pode ler primeiro a [ADR-014](docs/adrs/ADR-014-schema-unico-com-tenant-id.md), que tem a divergência entre fontes sobre o motivo, e a [ADR-010](docs/adrs/ADR-010-migracao-da-infraestrutura-para-aws.md), em que o porquê é Needs Input.
 3. **[docs/HLD.md](docs/HLD.md)**: o sistema como está hoje, com links para as ADRs vigentes.
 4. **C4**, que deve ser lido junto com o HLD:
@@ -132,7 +132,7 @@ Todas as verificações foram rodadas num clone novo, feito a partir da URL púb
 
 | Verificação | Resultado |
 |---|---|
-| Clone completo | `--is-shallow-repository` = `false`, com os 163 commits da base mais os 6 commits desta entrega. |
+| Clone completo | `--is-shallow-repository` = `false`, com os 163 commits da base mais os 7 commits desta entrega. |
 | `git merge-base --is-ancestor 683762f main` | Saída 0. O HEAD do upstream continuava em `683762f` antes da publicação. |
 | `git diff --stat 683762f main -- . ':!docs/adrs' ':!docs/HLD.md' ':!docs/c4' ':!README.md'` | Vazio. `git status --porcelain` também ficou vazio. |
 | ADRs | São 15, no padrão `ADR-NNN-...`, numeradas de 001 a 015 sem buracos e com as datas em ordem (de 2019-04-02 a 2023-09-12). Os status são literais do curso, a data está no formato AAAA-MM-DD, e as seções de contexto, opções, decisão, consequências positivas e negativas e evidências estão em todas. |
@@ -140,7 +140,7 @@ Todas as verificações foram rodadas num clone novo, feito a partir da URL púb
 | Caminhos | Todos os caminhos citados entre crases existem no HEAD ou em `git log main -- <caminho>`. |
 | Datas | Cada data coincide com um commit ou rastro citado na própria ADR. A conferência foi manual, ADR a ADR. |
 | Índice e Mermaid | Cada linha do índice confere com número, título, status, data e link. As 13 setas do Mermaid são exatamente os 13 pares dos metadados, e supersedes e amends aparecem nos dois lados. |
-| Descartes | São 13 candidatos com evidência e justificativa pelos 3 Es. Nenhum deles virou ADR. |
+| Descartes | São 14 candidatos com evidência e justificativa pelos 3 Es. Nenhum deles virou ADR. |
 | PlantUML 1.2026.10 (jar oficial), `java -jar plantuml.jar -checkonly "docs/c4/*.puml"` | Saída 0, tanto com o glob quanto com os três arquivos explícitos. Um `.puml` quebrado de controle saiu com 200. |
 | C4 | Os três arquivos usam `!include <C4/...>`. As 17 relações do C2 têm tecnologia ou protocolo (contadas com `grep -c ^Rel(`; a primeira versão desta tabela dizia 25, um número que escrevi sem conferir), e os 7 serviços do compose aparecem como containers. |
 | Fork | Público, com `parent = devfullcycle/mba-ia-desafio-arqueologia-de-decisoes` e branch padrão `main`. O SHA remoto é igual ao testado. |

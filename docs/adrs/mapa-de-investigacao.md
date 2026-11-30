@@ -50,6 +50,7 @@ A justificativa de cada descarte, pelos 3 Es, está no [índice](README.md#candi
 | Ajustes do ambiente de desenvolvimento (entrypoint, s3mock no lugar do MinIO, remoção do mailhog) | eff7ee9, 23ac85a, 9ca4b39 | só desenvolvimento |
 | Log por schema no `tenants:migrate` | d2bbdab | mitigação temporária, removida em 827b1b7 |
 | Adoção do Sentry | 2bc64ae | sem rastro de escolha, SDK substituível |
+| Hospedagem numa VPS única (2019) | ata do kickoff §2, cad4e26. ARQ 2021-06-07 | registrada sem escolha nem alternativa; ciclo coberto pela ADR-010 |
 | Eventos de domínio e listeners | 8aad4ed, 9c5c3ab, 3f24942 | organização interna |
 | Scheduler em contêiner próprio | d93c79b | empacotamento, sem rastro |
 
