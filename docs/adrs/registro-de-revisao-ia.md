@@ -45,7 +45,7 @@ O subagente devolveu 10 achados. Cada um foi conferido antes de qualquer correç
 | 9 | Faltava avaliar Sentry, eventos e listeners, e o scheduler em contêiner. | Os commits existem, e esses itens não estavam no índice. | **Procedente.** Os três entraram como descartes, com a justificativa pelos 3 Es. |
 | 10 | A ADR-012 é fraca no critério "estrutural". | É uma mudança de uma linha de configuração, mas que move o estado das sessões para fora da instância. | **Mantida.** Ela é necessária para a aplicação rodar com várias instâncias, e as fontes a tratam como uma decisão própria (`[2021-08-10 11:06]`). |
 
-### Revisão 3: agente revisor de ponta a ponta (sessão independente, depois da publicação)
+### Revisão 3: agente revisor de ponta a ponta (subagente Claude Opus 5.5, depois da publicação)
 
 Um agente sem o histórico do trabalho clonou o fork, rodou os próprios scripts e conferiu os 26 critérios. Resultado: 26 PASS, com achados de severidade baixa e média-baixa.
 
